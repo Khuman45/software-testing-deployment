@@ -15,3 +15,5 @@ npm run coverage   # run the tests with a coverage report
 ## Library
 
 The code in `src/` is the utility library provided for the course (Apache License 2.0, see `LICENSE`).
+
+[![Coverage Status](https://coveralls.io/repos/github/Khuman45/software-testing-deployment/badge.svg?branch=main)](https://coveralls.io/github/Khuman45/software-testing-deployment?branch=main)
