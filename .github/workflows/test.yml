@@ -1,0 +1,30 @@
+# Runs the unit tests on every push and sends the coverage report to Coveralls.
+name: Tests and coverage
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download the repository code
+      - uses: actions/checkout@v4
+
+      # Install Node.js (same major version the assignment was tested with)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      # Install exact dependency versions from package-lock.json
+      - run: npm ci
+
+      # Run the tests with coverage (results shown in the Actions console)
+      - run: npm run coverage
+
+      # Send coverage/lcov.info to Coveralls; GITHUB_TOKEN is provided by GitHub, no secrets in the repo
+      - name: Coveralls
+        uses: coverallsapp/github-action@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}

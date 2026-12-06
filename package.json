@@ -1,0 +1,17 @@
+{
+  "name": "software-testing-deployment",
+  "version": "1.0.0",
+  "description": "Unit tests, GitHub Actions and Coveralls for a JavaScript utility library",
+  "type": "module",
+  "scripts": {
+    "test": "mocha \"test/**/*.test.js\"",
+    "coverage": "c8 --reporter=lcov --reporter=text mocha \"test/**/*.test.js\""
+  },
+  "author": "Khuman Singh Rana",
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "c8": "^12.0.0",
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3"
+  }
+}
