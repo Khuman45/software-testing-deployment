@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "mocha \"test/**/*.test.js\"",
-    "coverage": "c8 --reporter=lcov --reporter=text mocha \"test/**/*.test.js\""
+    "coverage": "c8 --all --src src --include \"src/**\" --reporter=lcov --reporter=text mocha \"test/**/*.test.js\""
   },
   "author": "Khuman Singh Rana",
   "license": "Apache-2.0",

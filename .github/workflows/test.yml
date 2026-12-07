@@ -23,8 +23,10 @@ jobs:
       # Run the tests with coverage (results shown in the Actions console)
       - run: npm run coverage
 
-      # Send coverage/lcov.info to Coveralls; GITHUB_TOKEN is provided by GitHub, no secrets in the repo
+      # Send coverage/lcov.info to Coveralls; GITHUB_TOKEN is provided by GitHub, no secrets in the repo.
+      # "if: always()" sends the report even when some tests fail (failing tests show library bugs).
       - name: Coveralls
+        if: always()
         uses: coverallsapp/github-action@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
